@@ -1,0 +1,95 @@
+{
+  "config_path": "configs/naive_icl.yaml",
+  "removed_class": 0,
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "split_check": {
+    "pass": true,
+    "message": "PASS: split assertions and batch accounting checks succeeded."
+  },
+  "checkpoint_check": {
+    "pass": true,
+    "message": "PASS: checkpoint is present and compatible (/Users/mikel/Documents/GitHub/polimikel/Continual Learning/Reservoir_CL/outputs/pretrain_full_validation/checkpoints/best_pretrain.pt)"
+  },
+  "sample_accounting": {
+    "split_counts": {
+      "pretrain_train": 6975,
+      "pretrain_val": 775,
+      "pretrain_test": 2161,
+      "removed_train": 325,
+      "removed_val": 81,
+      "removed_test": 103
+    },
+    "split_indices_hash": "e54b2efbd5afa0ae5f8e082b5c0dffa9300c3cee3c2ece596ad52e45d29792a8",
+    "batch_accounting": {
+      "pretrain_train": {
+        "total_samples": 6975,
+        "batch_size": 64,
+        "num_batches": 109,
+        "num_full_batches": 108,
+        "final_batch_size": 63,
+        "dropped_samples": 0
+      },
+      "pretrain_val": {
+        "total_samples": 775,
+        "batch_size": 64,
+        "num_batches": 13,
+        "num_full_batches": 12,
+        "final_batch_size": 7,
+        "dropped_samples": 0
+      },
+      "pretrain_test": {
+        "total_samples": 2161,
+        "batch_size": 64,
+        "num_batches": 34,
+        "num_full_batches": 33,
+        "final_batch_size": 49,
+        "dropped_samples": 0
+      },
+      "removed_train": {
+        "total_samples": 325,
+        "batch_size": 64,
+        "num_batches": 6,
+        "num_full_batches": 5,
+        "final_batch_size": 5,
+        "dropped_samples": 0
+      },
+      "removed_val": {
+        "total_samples": 81,
+        "batch_size": 64,
+        "num_batches": 2,
+        "num_full_batches": 1,
+        "final_batch_size": 17,
+        "dropped_samples": 0
+      },
+      "removed_test": {
+        "total_samples": 103,
+        "batch_size": 64,
+        "num_batches": 2,
+        "num_full_batches": 1,
+        "final_batch_size": 39,
+        "dropped_samples": 0
+      }
+    }
+  }
+}

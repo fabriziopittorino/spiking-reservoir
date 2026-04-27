@@ -1,0 +1,89 @@
+dataset:
+  name: SHD
+  data_root: /tmp/.data-cache
+  cache_subdir: datasets
+  n_time_steps: 100
+  n_inputs: 700
+  max_time: 1.4
+  split_seed: 42
+continual:
+  protocol: class_incremental_naive_only
+  class_order:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  initial_classes: 19
+  increment_size: 1
+  task_id_at_test: false
+  removed_class: 0
+  pretrained_checkpoint: outputs/pretrain_smoke/checkpoints/best_pretrain.pt
+expansion:
+  enabled: true
+  target: readout
+  add_output_neurons: 1
+  init_policy: normal
+  init_mean: 0.003
+  init_std: 0.003
+  freeze_old_readout_columns: false
+model:
+  architecture: recurrent_snn
+  input_size: 700
+  hidden_sizes:
+  - 200
+  - 100
+  - 50
+  output_size_total: 20
+  tau_mem: 0.01
+  tau_syn: 0.005
+  time_step: 0.001
+  surrogate_slope: 100.0
+  weight_scale: 0.2
+  synaptic:
+    threshold: 1.0
+    alpha: null
+    beta: null
+    reset_mechanism: zero
+    surrogate_disable: false
+    init_hidden: false
+    inhibition: false
+    learn_alpha: false
+    learn_beta: false
+    learn_threshold: false
+    reset_delay: true
+training:
+  optimizer: Adamax
+  batch_size: 64
+  epochs_pretrain: 0
+  epochs_increment: 1
+  lr_pretrain: 0.0
+  lr_increment: 0.0002
+regularization:
+  l1: 0.0
+  spike_activity: 0.0
+logging:
+  wandb_project: class_incremental_naive
+  tensorboard:
+    enabled: true
+  wandb:
+    enabled: false
+    mode: offline
+  eval_every: 1
+  diagnostic_every_n_epochs: 1
+  raw_trace_every_n_epochs: 1

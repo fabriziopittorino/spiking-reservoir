@@ -1,0 +1,112 @@
+{
+  "timestamp_utc": "2026-04-26T12:48:56.287018Z",
+  "git_commit_hash": "f2e5fb8a18c1d7d0eb7857e1b76655cf91670d98",
+  "python_version": "3.11.8",
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "pytorch_version": "2.11.0",
+  "cuda_version": null,
+  "cuda_available": false,
+  "gpu_name": "cpu",
+  "seed": 42,
+  "config": {
+    "dataset": {
+      "name": "SHD",
+      "data_root": "C:/Users/Mikel/.data-cache",
+      "cache_subdir": "datasets",
+      "n_time_steps": 100,
+      "n_inputs": 700,
+      "max_time": 1.4,
+      "split_seed": 42
+    },
+    "continual": {
+      "protocol": "pretrain_only",
+      "class_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "initial_classes": 19,
+      "increment_size": 0,
+      "task_id_at_test": false,
+      "removed_class": 0
+    },
+    "model": {
+      "architecture": "recurrent_snn",
+      "input_size": 700,
+      "hidden_sizes": [
+        200,
+        100,
+        50
+      ],
+      "output_size_total": 20,
+      "tau_mem": 0.01,
+      "tau_syn": 0.005,
+      "time_step": 0.001,
+      "surrogate_slope": 100.0,
+      "weight_scale": 0.2,
+      "synaptic": {
+        "threshold": 1.0,
+        "alpha": null,
+        "beta": null,
+        "reset_mechanism": "zero",
+        "surrogate_disable": false,
+        "init_hidden": false,
+        "inhibition": false,
+        "learn_alpha": false,
+        "learn_beta": false,
+        "learn_threshold": false,
+        "reset_delay": true
+      }
+    },
+    "training": {
+      "optimizer": "Adamax",
+      "batch_size": 64,
+      "epochs_pretrain": 20,
+      "epochs_increment": 0,
+      "lr_pretrain": 0.001,
+      "lr_increment": 0.0
+    },
+    "regularization": {
+      "l1": 0.0,
+      "spike_activity": 0.0
+    },
+    "logging": {
+      "wandb_project": "class_incremental_naive",
+      "tensorboard": {
+        "enabled": true
+      },
+      "wandb": {
+        "enabled": false,
+        "mode": "offline"
+      },
+      "eval_every": 1,
+      "diagnostic_every_n_epochs": 2,
+      "raw_trace_every_n_epochs": 5
+    }
+  },
+  "dataset_manifest": {
+    "train_path": "/tmp/.data-cache/datasets/shd_train.h5",
+    "test_path": "/tmp/.data-cache/datasets/shd_test.h5",
+    "/tmp/.data-cache/datasets/shd_train.h5_n": 8156,
+    "/tmp/.data-cache/datasets/shd_test.h5_n": 2264,
+    "dataset_manifest_hash": "7c25d411a080bd7f60ae86b7e3e3ecc6da8511e4692d4365441b526f44a25d4d"
+  },
+  "checkpoint_path": "outputs/pretrain_full_validation/checkpoints/best_pretrain.pt"
+}
